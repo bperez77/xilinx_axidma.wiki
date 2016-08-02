@@ -149,7 +149,7 @@ The Device Tree is a configuration file that is used to convey a great deal of i
 Build the device tree for the Zedboard:
 ```bash
 cd "${SW_DIR}/linux"
-make CROSS_COMPILE=arm-linux-gnueabi- ARCH=arm -j $THRS zynq-zed.dtb
+make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm -j $THRS zynq-zed.dtb
 ```
 
 This will create the file `${SW_DIR}/linux/arch/arm/boot/dts/zynq-zed.dtb`, which is the device tree binary for the Zedboard. This will be read by the kernel to determine configuration parameters for all of the peripheral hardware devices at boot time.
