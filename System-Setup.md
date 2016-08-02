@@ -49,7 +49,7 @@ sudo apt-get install -y tftpd-hpa
 
 Put Xilinx's Vivado, SDK, HLS, and cross-compilation tools in your $PATH:
 ```bash
-cat <<"EOF" >> "${HOME}/.bashrc"
+cat << "EOF" >> "${HOME}/.bashrc"
 
 export XILINX_ROOT=/opt/Xilinx/
 export XILINX_VERSION=2015.2
@@ -109,7 +109,7 @@ In order to give chroot a good environment to run commands in, we need to provid
 
 To that end, it's best if the setup is left to a function or alias to prevent that problem. Thus, we will define the function `chroot-full` to chroot into the board's root filesystem. Add this function to your `.bashrc`:
 ```bash
-cat <<"EOF" >> "${HOME}/.bashrc"
+cat << "EOF" >> "${HOME}/.bashrc"
 
 function chroot-full {
     num_args=$#
