@@ -165,20 +165,18 @@ It can quickly become very tedious to enter all of those commands every time you
 U-Boot saves its environment variables in the on-chip flash memory, so it has a persistent state. U-Boot allows these variables to be overwritten, and so you can change the commands that U-Boot runs for the default boot. This is controlled by the environment variables `bootcmd`, which contains the commands that U-Boot runs when it boots. There are other special environment variables, like `bootargs`, which, if set, controls the command-line arguments that are passed to the Linux kernel when it boots.
 
 Create a boot script for booting from an SD card:
-
-[sd_boot.script](https://github.com/bperez77/zynq_linux_wiki/blob/master/uboot_scripts/sd_boot.script)
 ```bash
-cat <<"EOF" > "${SW_DIR}/config/sd_boot.script"
-# Performs a SD boot with the root FS on the SD card
+cat << "EOF" > "${SW_DIR}/config/sd_boot.script"
+# Performs a SD boot with the root filesystem on the SD card
 # Assumes following variables are defined:
-#   kernel_image, devicetree_image, kernel_loadaddr, devicetree_loadaddr, filesize
+#   kernel_image, devicetree_image, kernel_load_address, devicetree_load_address, loadbit_addr, filesize
 
 # Reset the environment to its default settings
 env default -a
 
-# Set the name of the bitstream file, and where to load it into memory
+# Set the name of the bitstream file
 setenv bitstream_image 'system.bit'
-setenv bitstream_loadaddr '0x100000'
+setenv bitstream_load_address '${loadbit_addr}'
 
 # Set the console and root filesystem we're going to use
 setenv console 'ttyPS0,115200'
@@ -190,21 +188,21 @@ setenv set_bootargs 'setenv bootargs console=${console} root=${root} rw rootwait
 # If it exists, load the bitstream into memory and then program the PL
 setenv print_fpga_success 'echo Programming FPGA with ${bitstream_image} on the SD card...'
 setenv print_fpga_failure 'echo No ${bistream_image} found on the SD card, skipping FPGA programming.'
-setenv load_fpga 'load mmc 0 ${bitstream_loadaddr} ${bitstream_image}'
-setenv program_fpga 'fpga loadb 0 ${bitstream_loadaddr} ${filesize}'
+setenv load_fpga 'load mmc 0 ${bitstream_load_address} ${bitstream_image}'
+setenv program_fpga 'fpga loadb 0 ${bitstream_load_address} ${filesize}'
 setenv do_program_fpga 'if run load_fpga program_fpga; then run print_fpga_success; else run print_fpga_failure; fi'
 
 # Load Linux and the device tree into memory
 setenv print_kernel 'echo Loading the kernel from ${kernel_image} on the SD card...'
-setenv load_kernel 'load mmc 0 ${kernel_loadaddr} ${kernel_image}'
+setenv load_kernel 'load mmc 0 ${kernel_load_address} ${kernel_image}'
 setenv do_load_kernel 'run print_kernel load_kernel'
 setenv print_devicetree 'echo Loading the device tree from ${devicetree_image} on the SD card...'
-setenv load_devicetree 'load mmc 0 ${devicetree_loadaddr} ${devicetree_image}'
+setenv load_devicetree 'load mmc 0 ${devicetree_load_address} ${devicetree_image}'
 setenv do_load_devicetree 'run print_devicetree load_devicetree'
 
 # Set the command we're using to boot
 setenv print_boot_message 'echo Booting Linux from SD with an root SD filesystem...'
-setenv boot_kernel 'bootm ${kernel_loadaddr} - ${devicetree_loadaddr}'
+setenv boot_kernel 'bootm ${kernel_load_address} - ${devicetree_load_address}'
 setenv bootcmd 'run print_boot_message set_bootargs do_program_fpga do_load_kernel do_load_devicetree boot_kernel'
 
 # Save the current environment in persistent storage, and reset
