@@ -8,7 +8,7 @@ This wiki describes how to setup a root filesystem for the Zedboard. This is use
 
 Your host machine must be setup according to the method outlined in [[System Setup]].
 
-## System Setup
+## System Configuration
 
 These instructions were run and tested with the following software and hardware:
 * Laptop OS: Ubuntu 14.04 (64-bit)
