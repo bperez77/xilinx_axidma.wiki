@@ -83,7 +83,7 @@ sudo ln -s ld-linux-armhf.so.3 ld-linux.so.3
 cd -
 ```
 
-Setup the ethernet interface's IP address to be manually configured, so the kernel can set it at boot-time. This fixes an issue when booting with a root network filesystem (NFS):
+To get the root NFS (network filesystem) boot working properly, we must setup the Ethernet (`eth0`) interface on the board to be manually configured. This prevents the `network-manager` service from trying to set the IP address, so the IP address set by the kernel during boot will not be changed. Without this setting, a root NFS boot will hang, because when `init` runs, the `network-manager` will try to update the IP address for the `eth0` interface, which will kill the connection to the NFS server. Setup Ethernet to be manually configured, so that the kernel can set the IP address at boot-time:
 ```bash
 sudo bash -c "cat << 'EOF' > \"${SW_DIR}/ubuntu_14.04_corefs/etc/network/interfaces\"
 
