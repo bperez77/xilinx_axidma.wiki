@@ -80,7 +80,7 @@ Then, click on **File**, highlight the **New** option, then click on **Applicati
 
 In the next window, highlight the template **Zynq FSBL**, and then click **Finish**. The project should now build automatically. If it doesn't, click on **Project**, and then click on **Build All**. This will generate a executable file called **<project_name>.elf**, which will be located under the **Debug** directory. 
 
-Copy this file to boot files directory, it will be used later to generate a boot image. Also, copy the bitstream file generated from the Vivado project, as the bootloader expects a bitstream file to program the FPGA.
+Copy this file to the `boot_files` directory, it will be used later to generate a boot image. Also, copy the bitstream file generated from the Vivado project:
 ```bash
 cp <path to Debug Directory>/zynq_fsbl.elf "${SW_DIR}/boot_files/zynq_fsbl.elf"
 cp <path to Bitstream File> "${SW_DIR}/boot_files/system.bit"
@@ -100,6 +100,11 @@ make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm -j $THRS
 
 This will create the file `${SW_DIR}/uboot/u-boot`, which is the executable file for the U-Boot program.
 
+Copy the U-Boot executable to the `boot_files` directory, and add a file extension to it:
+```bash
+cp "${SW_DIR}/uboot/u-boot" "${SW_DIR}/boot_files/u-boot.elf"
+```
+
 ## Build the BOOT.BIN File
 
 The BOOT.BIN file is the bootloader image that the Xilinx FPGA boards expect when they start up. It must contain the FSBL, and any files that the FSBL needs to use. Typically, the second file is the executable that is run after the FSBL finishes. For our system, it will contain the FSBL and U-Boot. Thus, if you update either of these, you must update the bootloader image. Otherwise, this file doesn't need to be updated.
@@ -112,11 +117,6 @@ boot_image : {
     ${SW_DIR}/boot_files/u-boot.elf
 }
 EOF
-```
-
-Copy the U-Boot executable to the `boot_files` directory, with an extension:
-```bash
-cp "${SW_DIR}/uboot/u-boot" "${SW_DIR}/boot_files/u-boot.elf"
 ```
 
 Then, generate the bootloader image:
@@ -140,7 +140,12 @@ make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm -j $THRS xilinx_zynq_defconfig
 make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm -j $THRS UIMAGE_LOADADDR=0x8000 uImage
 ```
 
-This will create the file `${SW_DIR}/linux/arch/arm/boot/uImage`, which is the image of the kernel executable thatis used by the bootloader to load it into memory.
+This will create the file `${SW_DIR}/linux/arch/arm/boot/uImage`, which is the image of the kernel executable that is used by the bootloader to load it into memory.
+
+Copy the kernel image to the `boot_files` directory:
+```bash
+cp "${SW_DIR}/linux/arch/arm/boot/uImage" "${SW_DIR}/boot_files/uImage"
+```
 
 ## Build the Device Tree
 
@@ -153,6 +158,11 @@ make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm -j $THRS zynq-zed.dtb
 ```
 
 This will create the file `${SW_DIR}/linux/arch/arm/boot/dts/zynq-zed.dtb`, which is the device tree binary for the Zedboard. This will be read by the kernel to determine configuration parameters for all of the peripheral hardware devices at boot time.
+
+Copy the device tree binary to the `boot_files` directory:
+```bash
+cp "${SW_DIR}/linux/arch/arm/boot/dts/zynq-zed.dtb" "${SW_DIR}/boot_files/devicetree.dtb"
+```
 
 ## Build the Kernel Modules and Headers
 
