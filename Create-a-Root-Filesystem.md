@@ -51,7 +51,7 @@ rm -f "${HOME}/Downloads/ubuntu-base-14.04.4-core-armhf.tar.gz"
 
 Enable the `ttyPS0` serial console for login over serial:
 ```bash
-sudo bash -c "cat <<'EOF' > \"${SW_DIR}/ubuntu_14.04_corefs/etc/init/ttyPS0.conf\"
+sudo bash -c "cat << 'EOF' > \"${SW_DIR}/ubuntu_14.04_corefs/etc/init/ttyPS0.conf\"
 
 # ttyPS0 - getty
 #
@@ -85,7 +85,7 @@ cd -
 
 Setup the ethernet interface's IP address to be manually configured, so the kernel can set it at boot-time. This fixes an issue when booting with a root network filesystem (NFS):
 ```bash
-sudo bash -c "cat <<'EOF' > \"${SW_DIR}/ubuntu_14.04_corefs/etc/network/interfaces\"
+sudo bash -c "cat << 'EOF' > \"${SW_DIR}/ubuntu_14.04_corefs/etc/network/interfaces\"
 
 auto eth0
 iface eth0 inet manual
