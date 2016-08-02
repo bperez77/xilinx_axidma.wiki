@@ -24,4 +24,6 @@
 
 [[DMA Loopback Example]]
 
-[[Debugging Issues with the Driver]]
+## Writing Applications with the AXI DMA Driver
+
+[[AXI DMA Library API]]
