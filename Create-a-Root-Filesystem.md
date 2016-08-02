@@ -1,11 +1,5 @@
 Back to [[Home]]
 
-# Create a Root Filesystem
-
-# Table of Contents
-
-[TOC]
-
 ## Overview
 
 This wiki describes how to setup a root filesystem for the Zedboard. This is used to run the userspace environment, and provide a place to store files.
