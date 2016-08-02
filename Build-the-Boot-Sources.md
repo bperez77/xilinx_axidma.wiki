@@ -8,7 +8,7 @@ This wiki describes how to build all of the binaries needed to boot Linux on the
 
 Your system must be setup according to the method outlined in [[System Setup]].
 
-## System Overview
+## System Configuration
 
 These instructions were run and tested with the following software and hardware:
 * Laptop OS: Ubuntu 14.04 (64-bit)
