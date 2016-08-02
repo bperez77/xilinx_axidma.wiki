@@ -106,7 +106,7 @@ The BOOT.BIN file is the bootloader image that the Xilinx FPGA boards expect whe
 
 Xilinx provides the `bootgen` utility to create these images. First, we need to create a configuration file that tells the script what to put in the image:
 ```bash
-cat <<EOF > "${SW_DIR}/boot_files/zynq_bootloader.bif"
+cat << "EOF" > "${SW_DIR}/boot_files/zynq_bootloader.bif"
 boot_image : {
     [bootloader]${SW_DIR}/boot_files/zynq_fsbl.elf
     ${SW_DIR}/boot_files/u-boot.elf
