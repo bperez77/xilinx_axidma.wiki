@@ -2,7 +2,7 @@
 
 [[System Setup]]
 
-## Getting Started: Booting Linux
+## Booting Linux
 
 [[Create a Root Filesystem]]
 
@@ -16,7 +16,7 @@
 
 [[Booting Linux with JTAG]]
 
-## Getting Started: AXI DMA Driver 
+## Getting Started with AXI DMA Driver 
 
 [[Setting up the Driver]]
 
