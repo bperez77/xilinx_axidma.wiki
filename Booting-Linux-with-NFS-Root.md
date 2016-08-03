@@ -101,7 +101,7 @@ sudo service nfs-kernel-server restart
 
 ## Boot the System
 
-Make sure that the SD card is inserted into the Zedboard, and that the jumpers are in their proper settings. See [[Booting Linux from SD on the Zedboard|Booting-Linux-from-SD-on-the-Zedboard#boot-the-system]] for a review of the setup.
+Make sure that the SD card is inserted into the Zedboard, and that the jumpers are in their proper settings. See [[Booting Linux from SD|Booting-Linux-from-SD#boot-the-system]] for a review of the setup.
 
 To boot with NFS, we need to inform the kernel of our desire to do so, and tell it where the NFS is located on the network. Thus, we need to update the kernel command line. Create the boot script for performing a root NFS boot:
 ```bash
