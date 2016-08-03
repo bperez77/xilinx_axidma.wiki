@@ -35,17 +35,9 @@ export SW_DIR=<Path to your software>
 export THRS=$((2 * `cat /proc/cpuinfo | grep processor | wc -l`))
 ```
 
-## Setup the Host Machine to Share Its Network
-
-In this setup, we're going to assume that the Zedboard and the host machine are connected directly to each other via Ethernet with no intermediate router or switch. This means that the host machine will act as a router for the Zedboard, which is often referred to as network sharing. If the Zedboard is connected to a router, or directly to your network, you can skip this step.
-
-Otherwise, we need to setup the host machine to share the network with the Zedboard. Goto **System Settings**, then **Network**, click on **Wired** in the sidebar, and then click on **Options...**. A new window will pop-up for your Ethernet interface. Click on the **IPv4 Settings** tab. Then, click on the **Method** drop-down menu, and select **Shared to other computers**. At the bottom of the page, check the box for **Require IPv4 addressing for this connection to complete**, and then click **Save...**. 
-
-**Note:** This will make your Ethernet port unsuitable for use on normal networks, since it will solely be configured to share the network with whomever is connected to it. Thus, if you want to use your Ethernet port for connecting to the Internet and normal network operations, you need to undo the changes that have been made to the connection settings. 
-
 ## Recompiling the Boot Files
 
-No changes are needed to the boot files, so they do not need recompiled. If you haven't already, then compile the boot files as described in [[Build the Boot Sources]]. 
+No changes are needed to the boot files, so they do not need recompiled. The `xilinx_zynq_defconfig` kernel configuration in the Xilinx kernel has NFS support enabled. If you haven't already, then compile the boot files as described in [[Build the Boot Sources]]. 
 
 If you haven't already copied the boot files to the SD card, then insert the SD card, and copy the files to it:
 ```bash
@@ -61,6 +53,14 @@ sync
 umount "/media/${USER}/boot"
 umount "/media/${USER}/rootfs"
 ```
+
+## Setup the Host Machine to Share Its Network
+
+In this setup, we're going to assume that the Zedboard and the host machine are connected directly to each other via Ethernet with no intermediate router or switch. This means that the host machine will act as a router for the Zedboard, which is often referred to as network sharing. If the Zedboard is connected to a router, or directly to your network, you can skip this step.
+
+Otherwise, we need to setup the host machine to share the network with the Zedboard. Goto **System Settings**, then **Network**, click on **Wired** in the sidebar, and then click on **Options...**. A new window will pop-up for your Ethernet interface. Click on the **IPv4 Settings** tab. Then, click on the **Method** drop-down menu, and select **Shared to other computers**. At the bottom of the page, check the box for **Require IPv4 addressing for this connection to complete**, and then click **Save...**. 
+
+**Note:** This will make your Ethernet port unsuitable for use on normal networks, since it will solely be configured to share the network with whomever is connected to it. Thus, if you want to use your Ethernet port for connecting to the Internet and normal network operations, you need to undo the changes that have been made to the connection settings. 
 
 ## Determine the Host IP Address
 
