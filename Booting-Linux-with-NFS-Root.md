@@ -122,8 +122,8 @@ setenv console 'ttyPS0,115200'
 setenv root '/dev/nfs'
 
 # Set the IP address and the path on the host machine of the NFS
-setenv serverip "10.42.0.35"
-setenv nfsdir "\${SW_DIR}/ubuntu_14.04_corefs"
+setenv serverip "${HOST_IPADDR}"
+setenv nfsdir "${SW_DIR}/ubuntu_14.04_corefs"
 
 # Dynamically set the boot arguments for the kernel (reads the environment variables)
 setenv set_bootargs 'setenv bootargs console=\${console} root=\${root} rw rootwait earlyprintk ignore_loglevel'
@@ -161,12 +161,17 @@ sudo minicom -D /dev/ttyACM0
 
 On the Zedboard, press the PS-RST button (BTN7) to reset the system and begin the boot. Press any key to prevent automatic booting. Then, copy and paste the contents of the above file onto the U-Boot console. This will save this as the automatic boot configuration and reset. The system should then boot-up, and you should be dropped into a terminal with a root NFS.
 
+## Next Steps
+
+Now that you can boot with a network filesystem, you can take additional steps to make development time faster. Instead of storing the kernel boot files on the SD card, you can send them over the network at boot time through trivial file transfer protocol (TFTP).
+
+For booting Linux over TFTP, see [[Booting Linux with TFTP]].
+
 ## References
 
 The instructions for setting up NFS were adapted from the Linux Config wiki - [Wiki Page](http://linuxconfig.org/how-to-configure-nfs-on-linux)
 
 The solution to the NFS root hang at boot was found on the NVIDIA forums - [Forum](https://devtalk.nvidia.com/default/topic/781056/jetson-tk1-boot-from-nfs-system-hangs-up-during-services-boot/)
-
 
 ## Files
 
