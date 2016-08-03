@@ -104,25 +104,51 @@ sudo service nfs-kernel-server restart
 Make sure that the SD card is inserted into the Zedboard, and that the jumpers are in their proper settings. See [[Booting Linux from SD on the Zedboard|Booting-Linux-from-SD-on-the-Zedboard#boot-the-system]] for a review of the setup.
 
 To boot with NFS, we need to inform the kernel of our desire to do so, and tell it where the NFS is located on the network. Thus, we need to update the kernel command line. Create the boot script for performing a root NFS boot:
-
-[nfs_boot_template.script](https://github.com/bperez77/zynq_linux_wiki/blob/master/uboot_scripts/nfs_boot_template.script)
 ```bash
-cat <<EOF > "${SW_DIR}/config/nfs_boot.script"
-# Restore the environment variables to their defaults
+cat << EOF > "${SW_DIR}/config/nfs_boot.script"
+# Performs a SD boot with a root network filesystem (NFS)
+# Assumes following variables are defined:
+#   kernel_image, devicetree_image, kernel_load_address, devicetree_load_address, loadbit_addr, filesize
+
+# Reset the environment to its default settings
 env default -a
+
+# Set the name of the bitstream file
+setenv bitstream_image 'system.bit'
+setenv bitstream_load_address '\${loadbit_addr}'
 
 # Set the console and root filesystem we're going to use
 setenv console 'ttyPS0,115200'
 setenv root '/dev/nfs'
 
-# Set the ip address for the host machine, and the path to the root filesystem on the host machine
-setenv hostip "${HOST_IPADDR}"
-setenv nfsdir "${SW_DIR}/filesystems/xillinux_corefs/"
+# Set the IP address and the path on the host machine of the NFS
+setenv serverip "10.42.0.35"
+setenv nfsdir "\${SW_DIR}/ubuntu_14.04_corefs"
 
-# Set the kernel command line arguments for an NFS boot
-setenv bootargs "console=\${console} ip=dhcp root=\${root} nfsroot=\${hostip}:\${nfsdir} rw earlyprintk ignore_loglevel nfsrootdebug"
+# Dynamically set the boot arguments for the kernel (reads the environment variables)
+setenv set_bootargs 'setenv bootargs console=\${console} root=\${root} rw rootwait earlyprintk ignore_loglevel'
 
-# Save the environment into persistent storage, and reset
+# If it exists, load the bitstream into memory and then program the PL
+setenv print_fpga_success 'echo Programming FPGA with \${bitstream_image} on the SD card...'
+setenv print_fpga_failure 'echo No \${bistream_image} found on the SD card, skipping FPGA programming.'
+setenv load_fpga 'load mmc 0 \${bitstream_load_address} \${bitstream_image}'
+setenv program_fpga 'fpga loadb 0 \${bitstream_load_address} \${filesize}'
+setenv do_program_fpga 'if run load_fpga program_fpga; then run print_fpga_success; else run print_fpga_failure; fi'
+
+# Load Linux and the device tree into memory
+setenv print_kernel 'echo Loading the kernel from \${kernel_image} on the SD card...'
+setenv load_kernel 'load mmc 0 \${kernel_load_address} \${kernel_image}'
+setenv do_load_kernel 'run print_kernel load_kernel'
+setenv print_devicetree 'echo Loading the device tree from \${devicetree_image} on the SD card...'
+setenv load_devicetree 'load mmc 0 \${devicetree_load_address} \${devicetree_image}'
+setenv do_load_devicetree 'run print_devicetree load_devicetree'
+
+# Set the command we're using to boot
+setenv print_boot_message 'echo Booting Linux from SD with a root NFS...'
+setenv boot_kernel 'bootm \${kernel_load_address} - \${devicetree_load_address}'
+setenv bootcmd 'run print_boot_message set_bootargs do_program_fpga do_load_kernel do_load_devicetree boot_kernel'
+
+# Save the current environment in persistent storage, and reset
 saveenv
 reset
 EOF
@@ -133,56 +159,7 @@ Connect to the Zedboard's serial console:
 sudo minicom -D /dev/ttyACM0
 ```
 
-On the Zedboard, press the PS-RST button (BTN7) to reset the system and begin the boot. Press any key to prevent automatic booting. Then, copy and paste the contents of the above file onto the U-Boot console. This will save this as the automatic boot configuration and reset. The system should then boot-up, and you should be dropped into a terminal with the filesystem as the NFS.
-
-## Speeding Up The Boot Process
-
-As you may have noticed, booting with NFS is significantly slower than a pure SD boot. This is mainly due to the fact that DHCP resolution takes a long time. This is especially true if the Zedboard isn't connected to a dedicated DHCP server (e.g. it is connected directly to your laptop). 
-
-To speed up the boot-time, we can tell the kernel what the Zedboard's and host machine's (server's) IP addresses are. If we're on a local network, the IP addresses for both of these machines will almost always be static, so this method will work robustly enough. With the IP addresses specified, the kernel doesn't have to do DHCP resolution, so this will speed up the boot time greatly.
-
-First, connect the Zedboard's Ethernet. Make that the `ip=dhcp` option is specified on the kernel command line. Then, connect to the Zedboard's serial console, and boot up the Zedboard:
-```bash
-sudo minicom -D /dev/ttyACM0
-```
-
-Once you're in the main shell, determine the Zedboard's IP address with `ifconfig`. You can either read out the address under the **eth0** interface, under **ip addr**, or you can parse it out with the command used before:
-```bash
-ifconfig eth0 | grep "inet addr" | sed -e 's/\s*\|inet addr:\|Bcast:.*//g'
-```
-
-In either case, we're going to assume the address is stored in the following environment variable on the host machine (this will be referenced later):
-```bash
-export ZEDBOARD_IPADDR=<Zedboard's IP Address>
-```
-
-Now, on the kernel command line, we need to change the arguments for the `ip=` option. We'll create a new boot script for this on the host machine:
-
-[nfs_boot_staticip_template.script](https://github.com/bperez77/zynq_linux_wiki/blob/master/uboot_scripts/nfs_staticip_boot_template.script)
-```bash
-cat <<EOF > "${SW_DIR}/config/nfs_staticip_boot.script"
-# Restore the environment variables to their defaults
-env default -a
-
-# Set the console and root filesystem we're going to use
-setenv console 'ttyPS0,115200'
-setenv root '/dev/nfs'
-
-# Set the ip address for the host and client machines, and the path to the root filesystem on the host machine
-setenv boardip "10.42.0.35"
-setenv hostip "10.42.0.1"
-setenv nfsdir "/home/bmperez/projects/smart_headlight//filesystems/xillinux_corefs/"
-
-# Set the kernel command line arguments for an NFS boot
-setenv bootargs "console=\${console} ip=\${boardip}:\${hostip} root=\${root} nfsroot=\${hostip}:\${nfsdir} rw earlyprintk ignore_loglevel nfsrootdebug"
-
-# Save the environment into persistent storage, and reset
-saveenv
-reset
-EOF
-```
-
-To boot in this configuration, copy and paste the contents of this file onto the U-Boot console. The boot time should now be faster.
+On the Zedboard, press the PS-RST button (BTN7) to reset the system and begin the boot. Press any key to prevent automatic booting. Then, copy and paste the contents of the above file onto the U-Boot console. This will save this as the automatic boot configuration and reset. The system should then boot-up, and you should be dropped into a terminal with a root NFS.
 
 ## References
 
