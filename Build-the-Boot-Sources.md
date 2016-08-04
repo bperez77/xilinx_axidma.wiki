@@ -187,7 +187,7 @@ sudo make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- INSTALL_HDR_PATH="${SW_DIR
 
 Now that all of the software sources have been built, we now have everything we need to perform an SD boot.
 
-To boot the Zedboard from SD, see [[Booting Linux from SD on the Zedboard]].
+To boot the Zedboard from SD, see [[Booting Linux from SD]].
 
 ## References
 
