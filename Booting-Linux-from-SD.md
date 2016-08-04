@@ -219,7 +219,9 @@ Copy and paste these commands into the U-Boot console, after restarting the syst
 
 Now that you have the Linux kernel booting from an SD card, you can try alternate methods for booting, that will make development time quicker.
 
-For booting with a networked root filesystem, see [[Booting Linux with NFS Root on the Zedboard]]
+For booting with a networked root filesystem, see [[Booting Linux with NFS Root]].
+
+For booting Linux over TFTP (trivial file transfer protocol) with a networked root filesystem, see [[Booting Linux with TFTP]].
 
 ## References
 
