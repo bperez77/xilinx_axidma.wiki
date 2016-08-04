@@ -175,18 +175,14 @@ The solution to the NFS root hang at boot was found on the NVIDIA forums - [Foru
 
 ## Files
 
-[nfs_boot_template.script](https://github.com/bperez77/zynq_linux_wiki/blob/master/uboot_scripts/nfs_boot_template.script) - Template U-Boot script for an NFS boot.
+[zynq_fsbl.elf](https://raw.githubusercontent.com/bperez77/xilinx_axidma_wiki_files/master/boot_files/zynq_fsbl.elf) - Prebuilt FSBL generated from the steps on the wiki.
+                                                                                                                                                                                 
+[u-boot.elf](https://raw.githubusercontent.com/bperez77/xilinx_axidma_wiki_files/master/boot_files/u-boot.elf) - Prebuilt U-Boot binary from the Xilinx U-Boot repostiory.
+                                                                                                                                                                                 
+[boot.bin](https://github.com/bperez77/xilinx_axidma_wiki_files/blob/master/boot_files/boot.bin) - Prebuilt bootloader image, which is the result of running `bootgen` on the FSBL and U-Boot binaries.
+                                                                                                                                                                                 
+[system.bit](https://raw.githubusercontent.com/bperez77/xilinx_axidma_wiki_files/master/boot_files/system.bit) - "Empty" bitstream file for programming the FPGA, generated from the steps on the wiki.
+                                                                                                                                                                                 
+[uImage](https://raw.githubusercontent.com/bperez77/xilinx_axidma_wiki_files/master/boot_files/uImage) - Prebuilt Linux kernel image from the Xilinx Linux repository.
 
-[nfs_boot_staticip_template.script](https://github.com/bperez77/zynq_linux_wiki/blob/master/uboot_scripts/nfs_staticip_boot_template.script) - Template U-Boot script for an NFS boot with static IP addresses.
-
-[zynq_fsbl.elf](https://github.com/bperez77/zynq_linux_wiki/blob/master/boot_files/zynq_fsbl.elf) - Prebuilt FSBL generated from the steps on the wiki.
-
-[u-boot.elf](https://github.com/bperez77/zynq_linux_wiki/blob/master/boot_files/u-boot.elf) - Prebuilt U-Boot binary from the zynq_uboot repostiory.
-
-[boot.bin](https://github.com/bperez77/zynq_linux_wiki/blob/master/boot_files/boot.bin) - Prebuilt bootloader image, which is the result of running `bootgen` on the FSBL and U-Boot binaries.
-
-[system.bit](https://github.com/bperez77/zynq_linux_wiki/blob/master/boot_files/system.bit) - "Empty" bitstream file for programming the FPGA.
-
-[uImage](https://github.com/bperez77/zynq_linux_wiki/blob/master/boot_files/uImage) - Prebuilt Linux kernel image from this repository (zynq_linux).
-
-[devicetree.dtb](https://github.com/bperez77/zynq_linux_wiki/blob/master/boot_files/devicetree.dtb) - Prebuilt device tree binary from this repository (zynq_linux).
+[devicetree.dtb](https://raw.githubusercontent.com/bperez77/xilinx_axidma_wiki_files/master/boot_files/devicetree.dtb) - Prebuilt device tree binary for the Zedboard from the Xilinx Linux repository.
