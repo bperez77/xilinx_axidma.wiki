@@ -18,7 +18,7 @@
 
 ## Getting Started with AXI DMA Driver 
 
-### Note The rest of these are under construction
+### NOTE: The rest of these pages are under construction
 
 [[Setting up the Driver]]
 
