@@ -115,7 +115,7 @@ env default -a
 
 # Set the name of the bitstream file
 setenv bitstream_image 'system.bit'
-setenv bitstream_load_address '\${loadbit_addr}'
+setenv bitstream_load_address "\${loadbit_addr}"
 
 # Set the console and root filesystem we're going to use
 setenv console 'ttyPS0,115200'
