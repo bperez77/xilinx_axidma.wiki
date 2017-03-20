@@ -38,8 +38,8 @@ export THRS=$((2 * `cat /proc/cpuinfo | grep processor | wc -l`))
 Download and untar the Ubuntu 14.04 image:
 ```bash
 mkdir "${SW_DIR}/ubuntu_14.04_corefs"
-wget http://cdimage.ubuntu.com/ubuntu-base/releases/14.04/release/ubuntu-base-14.04.4-core-armhf.tar.gz -P "${HOME}/Downloads"
-sudo tar -xzvpf "${HOME}/Downloads/ubuntu-base-14.04.4-core-armhf.tar.gz" -C "${SW_DIR}/ubuntu_14.04_corefs/"
+wget http://cdimage.ubuntu.com/ubuntu-base/releases/14.04/release/ubuntu-base-14.04.5-base-armhf.tar.gz -P "${HOME}/Downloads"
+sudo tar -xzvpf "${HOME}/Downloads/ubuntu-base-14.04.5-base-armhf.tar.gz" -C "${SW_DIR}/ubuntu_14.04_corefs/"
 ```
 
 Cleanup the archive file:
