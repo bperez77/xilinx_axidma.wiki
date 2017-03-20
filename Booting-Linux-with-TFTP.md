@@ -123,7 +123,7 @@ setenv set_bootargs 'setenv bootargs console=\${console} root=\${root} ip=\${ipa
 
 # If it exists in the TFTP directory, load the bitstream into memory and then program the PL
 setenv print_fpga_success 'echo Programming FPGA with \${bitstream_image} over TFTP...'
-setenv print_fpga_failure 'echo No \${bistream_image} found in the TFTP directory, skipping FPGA programming.'
+setenv print_fpga_failure 'echo No \${bitstream_image} found on the SD card, skipping FPGA programming.'
 setenv load_fpga 'tftpboot \${bitstream_load_address} \${bitstream_image}'
 setenv program_fpga 'fpga loadb 0 \${bitstream_load_address} \${filesize}'
 setenv do_program_fpga 'if run load_fpga program_fpga; then run print_fpga_success; else run print_fpga_failure; fi'
