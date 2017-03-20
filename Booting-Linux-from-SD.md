@@ -61,7 +61,7 @@ sudo umount ${SD_DEV_NAME}?
 
 Reformat the SD card partitions table, creating a 200 MB boot partition, and using the remaining space for the root filesystem partition **(NOTE: this will make all prior data on the SD card inaccessible)**:
 ```bash
-sudo fdisk ${SD_DEV_NAME} <<"EOF"
+sudo fdisk ${SD_DEV_NAME} << EOF
 d
 4
 d
