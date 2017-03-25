@@ -126,7 +126,7 @@ setenv serverip "${HOST_IPADDR}"
 setenv nfsdir "${SW_DIR}/ubuntu_14.04_corefs"
 
 # Dynamically set the boot arguments for the kernel (reads the environment variables)
-setenv set_bootargs 'setenv bootargs console=\${console} root=\${root} rw rootwait earlyprintk ignore_loglevel'
+setenv set_bootargs 'setenv bootargs console=\${console} root=\${root} ip=dhcp nfsroot=${serverip}:${nfsdir} rw rootwait earlyprintk ignore_loglevel nfsrootdebug'
 
 # If it exists, load the bitstream into memory and then program the PL
 setenv print_fpga_success 'echo Programming FPGA with \${bitstream_image} on the SD card...'
